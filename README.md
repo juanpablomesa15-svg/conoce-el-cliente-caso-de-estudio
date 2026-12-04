@@ -8,11 +8,24 @@ Conoce el cliente es el expediente vivo de cada cuenta: reúne correos, tickets,
 
 ▶ **[Video: cómo funciona por dentro (2 min)](video/conoce-el-cliente-por-dentro.mp4)**
 
+🛠 **[La parte técnica: arquitectura, herramientas y cómo trabajé con agentes de IA](TECNICO.md)**
+
 ![La noticia de una cuenta](docs/app-noticia.png)
 
 *La parte de arriba del expediente de una cuenta ficticia: la noticia, el plan de intervención y el Health Score.*
 
 ---
+
+## Logros en números
+
+- **~400 expedientes escritos y verificados cada día**, uno por cuenta.
+- **El anclaje por identificador pasó de cubrir el 8,5% al 91% de las cuentas**, sin escribir el registro a mano. La versión por nombre atribuía mal el 8% de las piezas.
+- **~460 piezas recuperadas** en seis cuentas que aparecían sin evidencia, y más de 1.000 que un error de marca de agua dejaba invisibles.
+- **203 contratos releídos en 6 minutos** con un formato fijo y cada cita verificada en código. Los contratos de cuentas clave confirmados pasaron de 123 a 160 de 226.
+- **906 fechas falsas del CRM corregidas**, recuperando la fecha real del hilo (677 de 677 aciertos en el control).
+- **Proceso diario de casi una hora a ~20 minutos.** Un solo paso bajó de 2.261 llamadas HTTP a 71.
+- **~89% de precisión medida a mano** en lo que dijo el cliente, con una segunda lectura que refuta el 31% de lo que propone el modelo.
+- **229 tickets de otras cuentas detectados y retirados** por un juez de dos lecturas.
 
 ## El problema
 
@@ -103,7 +116,7 @@ Un modelo de lenguaje actualiza la noticia, el diagnóstico y la línea de tiemp
 | Oct 2026 | Corrección de fechas del CRM y limpieza de piezas mal atribuidas |
 | Nov 2026 | Correos y tickets completos, sin recorte, y anclas para identificadores heredados |
 
-Lo construí con **Claude Code como copiloto**. Yo definí el formato, las reglas y qué contaba como evidencia, verifiqué cada número contra su fuente y decidí qué salía; Claude Code escribió buena parte del código y documentó cada decisión.
+Lo construí con **Claude Code como copiloto**. Yo definí el formato, las reglas y qué contaba como evidencia, verifiqué cada número contra su fuente y decidí qué salía; Claude Code escribió buena parte del código y documentó cada decisión. El pipeline por dentro (ingesta, anclaje, verificación, contratos y señales) está en [TECNICO.md](TECNICO.md).
 
 **Stack:** Python · Postgres / Supabase · React + TypeScript · modelos de lenguaje (redacción, extracción y segunda lectura) · CRM · Jira · Google Drive · grabaciones de reuniones.
 
@@ -117,6 +130,7 @@ Lo construí con **Claude Code como copiloto**. Yo definí el formato, las regla
 
 | Ruta | Qué es |
 |---|---|
+| `TECNICO.md` | La parte técnica: el pipeline, el anclaje en cuatro vías, el verificador, los contratos y cómo se probó cada cambio |
 | `video/conoce-el-cliente-por-dentro.mp4` | El video |
 | `video/escenas.html` | Las escenas del video: una página que se dibuja cuadro a cuadro, con movimiento de cámara sobre las capturas |
 | `video/real/` | Capturas de la aplicación real con clientes ficticios |
