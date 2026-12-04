@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Conoce el cliente · escenas del video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080C1F; --bg2:#0E1534; --surface:#172840; --surfaceHi:#1B2F4D; --border:rgba(255,255,255,.09);
+    --text:#EEF0FF; --muted:#8892B8; --dim:#4A5580; --violet:#7C4DFF; --cyan:#7DD3FC; --di:#00C9A7; --bgc:#6C3FC5; --ce:#0891B2;
+    --critico:#EF4444; --riesgo:#F97316; --obs:#F59E0B; --sano:#22C55E; --trufan:#00C9A7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,sans-serif}
+  #lienzo{position:absolute;inset:0;overflow:hidden;
+    background:radial-gradient(1200px 700px at 15% 10%,rgba(124,77,255,.22),transparent 60%),
+               radial-gradient(1000px 700px at 90% 90%,rgba(8,145,178,.20),transparent 60%),
+               linear-gradient(160deg,#0B1230,#080C1F 60%);}
+  .escena{position:absolute;inset:0;opacity:0;transform-origin:50% 45%}
+  .marca{position:absolute;top:44px;left:64px;font-size:20px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .marca b{color:var(--text)}
+  h2.titulo{position:absolute;top:110px;left:64px;font-size:54px;font-weight:800;letter-spacing:-.02em}
+  h2.titulo span{color:var(--violet)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-size:22px;font-weight:600;
+    background:rgba(124,77,255,.14);border:1px solid rgba(124,77,255,.45);color:#D9CCFF}
+  .muted{color:var(--muted)}
+  /* subtitulos */
+  #sub{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:1500px;text-align:center;
+    font-size:31px;line-height:1.35;font-weight:500;padding:14px 30px;border-radius:16px;background:rgba(5,8,22,.72);
+    border:1px solid rgba(255,255,255,.08);opacity:0}
+  /* titulo */
+  #e-titulo .eyebrow{position:absolute;top:290px;left:160px;font-size:26px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+  #e-titulo h1{position:absolute;top:340px;left:150px;font-size:180px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  #e-titulo h1 span{background:linear-gradient(90deg,#B9A3FF,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #e-titulo .bajada{position:absolute;top:560px;left:160px;width:1200px;font-size:40px;line-height:1.3;color:#C9CEEA}
+  #e-titulo .autor{position:absolute;top:220px;left:160px;font-size:28px;font-weight:600;color:var(--muted)}
+  #e-titulo .stack{position:absolute;top:720px;left:160px;display:flex;flex-wrap:wrap;gap:14px;width:1500px}
+  /* problema */
+  #e-problema .centro{position:absolute;left:810px;top:420px;width:300px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:20px;border:2px dashed rgba(239,68,68,.6);background:rgba(239,68,68,.08)}
+  #e-problema .centro b{font-size:34px} #e-problema .centro span{font-size:64px;color:var(--critico);font-weight:800;line-height:1}
+  .fuente{position:absolute;width:390px;padding:24px 28px}
+  .fuente .t{font-size:30px;font-weight:700} .fuente .s{font-size:23px;color:var(--muted);margin-top:6px}
+  .fuente .tag{position:absolute;top:-14px;right:18px;font-size:16px;font-weight:700;padding:4px 12px;border-radius:999px;background:#0E1534;border:1px solid var(--border);color:var(--cyan)}
+  #e-problema .alerta{position:absolute;left:470px;top:820px;width:980px;text-align:center;font-size:34px;font-weight:700;color:#FCA5A5}
+  /* arquitectura */
+  .col{position:absolute;top:250px;width:390px;height:560px;padding:26px}
+  .col .h{font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+  .col .n{font-size:32px;font-weight:800;margin-bottom:18px;line-height:1.15}
+  .fila{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+    font-size:22px;margin-bottom:10px}
+  .fila i{width:12px;height:12px;border-radius:50%;flex:none}
+  .ancla{position:absolute;left:520px;top:830px;width:880px;padding:18px 26px;font-size:24px;display:flex;gap:18px;align-items:center}
+  .ancla .ok{color:var(--sano);font-weight:700} .ancla .no{color:var(--critico);font-weight:700;text-decoration:line-through}
+  svg.flechas{position:absolute;inset:0;pointer-events:none}
+  /* health score */
+  #e-healthscore .gauge{position:absolute;left:110px;top:250px;width:520px;height:560px;padding:34px;display:flex;flex-direction:column;align-items:center}
+  .gauge .cuenta{font-size:26px;font-weight:700;align-self:flex-start} .gauge .ej{font-size:18px;color:var(--muted);align-self:flex-start;margin-bottom:10px}
+  .gauge .num{position:absolute;top:255px;left:0;right:0;text-align:center;font-size:110px;font-weight:800;letter-spacing:-.03em}
+  .gauge .estg{position:absolute;top:478px;left:0;right:0;text-align:center;font-size:30px;font-weight:700;color:var(--riesgo)}
+  .comp{position:absolute;left:690px;top:250px;width:640px;padding:30px 34px}
+  .comp .h{font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+  .barra{margin-bottom:22px} .barra .l{display:flex;justify-content:space-between;font-size:24px;margin-bottom:8px}
+  .barra .l span{color:var(--muted);font-size:20px}
+  .barra .p{height:14px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden} .barra .p b{display:block;height:100%;border-radius:999px;width:0}
+  .pen{display:inline-flex;margin-top:8px;padding:9px 16px;border-radius:12px;font-size:21px;font-weight:600;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);color:#FCA5A5}
+  .regla{position:absolute;left:1390px;width:420px;padding:24px 26px;font-size:25px;line-height:1.3}
+  .regla b{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:8px}
+  .bt{position:absolute;left:690px;top:750px;width:1120px;height:150px;padding:20px 30px;display:flex;align-items:center;gap:30px}
+  .bt .txt{font-size:25px;width:420px;line-height:1.3}
+  /* ia */
+  .paso{position:absolute;top:330px;width:330px;height:330px;padding:26px}
+  .paso .h{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+  .paso .c{font-size:25px;line-height:1.35}
+  .paso .cita{font-size:25px;line-height:1.35;font-style:italic;color:#E3E6FF;border-left:4px solid var(--violet);padding-left:14px}
+  .ok{color:var(--sano)}
+  .flecha-ia{position:absolute;top:470px;font-size:56px;color:var(--dim)}
+  /* demo */
+  .app{position:absolute;left:110px;top:150px;width:1700px;height:780px;border-radius:22px;overflow:hidden;background:#0B1230;border:1px solid var(--border)}
+  .app .barra-app{height:64px;display:flex;align-items:center;gap:22px;padding:0 28px;background:rgba(8,12,31,.85);border-bottom:1px solid var(--border);font-size:20px}
+  .app .barra-app b{font-size:22px} .app .pill{padding:6px 14px;border-radius:999px;font-size:17px;font-weight:600;border:1px solid var(--border);color:var(--muted)}
+  .app .pill.on{color:#D9CCFF;border-color:rgba(124,77,255,.5);background:rgba(124,77,255,.15)}
+  .kpis{display:flex;gap:16px;padding:22px 28px 6px}
+  .kpi{flex:1;padding:16px 20px} .kpi .v{font-size:38px;font-weight:800} .kpi .l{font-size:17px;color:var(--muted)}
+  table.cartera{width:calc(100% - 56px);margin:14px 28px;border-collapse:separate;border-spacing:0 8px;font-size:21px}
+  table.cartera th{text-align:left;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 16px}
+  table.cartera td{padding:14px 16px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  table.cartera td:first-child{border-left:1px solid var(--border);border-radius:12px 0 0 12px;font-weight:700}
+  table.cartera td:last-child{border-right:1px solid var(--border);border-radius:0 12px 12px 0;color:var(--muted)}
+  .est{display:inline-flex;align-items:center;gap:8px;font-weight:700} .est i{width:12px;height:12px;border-radius:50%}
+  .tarjeta{position:absolute;left:330px;top:120px;width:1260px;height:720px;padding:34px 40px;background:#122039;border:1px solid rgba(255,255,255,.14);
+    border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+  .tarjeta .cab{display:flex;align-items:center;gap:26px;margin-bottom:22px}
+  .tarjeta .sc{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;border:8px solid var(--critico)}
+  .tarjeta .nom{font-size:38px;font-weight:800} .tarjeta .sub{font-size:20px;color:var(--muted)}
+  .tarjeta .cols{display:flex;gap:30px}
+  .tarjeta .por{flex:1.1} .tarjeta .ctx{flex:1}
+  .tarjeta .h{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:6px 0 12px}
+  .item{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:21px;margin-bottom:10px;line-height:1.3}
+  .item b{color:var(--text)} .item span{color:var(--muted)}
+  .boton{display:inline-flex;margin-top:10px;padding:12px 22px;border-radius:999px;font-size:20px;font-weight:700;background:rgba(124,77,255,.2);border:1px solid rgba(124,77,255,.6);color:#E2D8FF}
+  .ejemplo{position:absolute;top:44px;right:64px;padding:8px 18px;border-radius:999px;font-size:19px;font-weight:700;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.55);color:#FCD34D}
+  /* cierre */
+  .met{position:absolute;top:300px;width:500px;height:300px;padding:34px;display:flex;flex-direction:column;justify-content:center}
+  .met .v{font-size:60px;white-space:nowrap;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#B9A3FF,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .met .l{font-size:27px;color:#C9CEEA;margin-top:10px;line-height:1.3}
+  #e-cierre .firma{position:absolute;left:160px;top:700px;font-size:34px;font-weight:700}
+  #e-cierre .firma span{display:block;font-size:24px;font-weight:500;color:var(--muted);margin-top:8px}
+
+  /* capturas reales con camara */
+  .marco{position:absolute;left:110px;top:118px;width:1700px;height:956px;border-radius:22px;overflow:hidden;background:#0B1230;
+    border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+  .marco .vista{position:absolute;inset:0;opacity:0}
+  .marco .vista img{position:absolute;left:0;top:0;width:1700px;height:956.25px;transform-origin:0 0}
+  .rotulo{position:absolute;top:44px;left:110px;display:flex;gap:12px;align-items:center}
+  .rotulo .r{position:absolute;white-space:nowrap;padding:9px 18px;border-radius:999px;font-size:22px;font-weight:700;
+    background:rgba(124,77,255,.18);border:1px solid rgba(124,77,255,.55);color:#E2D8FF;opacity:0}
+
+  /* --- Conoce el cliente --- */
+  #e-titulo h1{font-size:150px}
+  .x{color:var(--critico);font-weight:800}
+  .pila{position:absolute;left:110px;top:260px;width:720px;padding:30px}
+  .pila .h,.nadie .h,.pieza .h,.malo .h,.bueno .h{font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+  .pila .fila{font-size:26px;padding:16px 18px}
+  .nadie{position:absolute;left:1000px;top:262px}
+  .nadie .h{color:#FCA5A5}
+  .riesgo{position:absolute;left:1000px;width:800px;padding:26px 30px;font-size:32px;font-weight:700;display:flex;gap:22px;align-items:center;
+    border-color:rgba(239,68,68,.35)}
+  .riesgo b{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;
+    background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.5);color:#FCA5A5}
+  .fuentes{position:absolute;left:90px;top:245px;width:1740px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .fte{padding:14px 24px;border-radius:14px;font-size:24px;font-weight:600;background:var(--surface);border:1px solid var(--border)}
+  .proc{font-size:26px;font-weight:700;color:var(--cyan);margin-left:10px}
+  .pieza{position:absolute;left:680px;top:390px;width:560px;padding:28px}
+  .pieza .c{font-size:26px;line-height:1.35;font-style:italic;color:#E3E6FF;border-left:4px solid var(--violet);padding-left:14px}
+  .pieza .q{margin-top:20px;font-size:30px;font-weight:800;color:var(--obs)}
+  .malo{position:absolute;left:90px;top:390px;width:560px;padding:28px;border-color:rgba(239,68,68,.35)}
+  .malo .h{color:#FCA5A5} .malo .c{font-size:25px;line-height:1.4}
+  .bueno{position:absolute;left:1270px;top:390px;width:560px;padding:28px;border-color:rgba(34,197,94,.35)}
+  .bueno .h{color:#86EFAC} .bueno .fila{font-size:24px}
+  .cifra{position:absolute;left:460px;top:730px;width:1000px;padding:22px 34px;display:flex;align-items:center;gap:30px}
+  .cifra .v{font-size:68px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(90deg,#B9A3FF,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cifra .l{font-size:25px;color:#C9CEEA;line-height:1.3}
+</style>
+</head>
+<body>
+<div id="lienzo">
+
+  <!-- 1. TITULO -->
+  <section class="escena" id="e-titulo">
+    <div class="autor" data-s="0">Juan Pablo Mesa · Customer Success</div>
+    <div class="eyebrow" data-s="0" data-d="0.3">Caso de estudio</div>
+    <h1 data-s="0" data-d="0.5"><span>Conoce el cliente</span></h1>
+    <div class="bajada" data-s="1">El expediente vivo de cada cuenta: se escribe y se verifica solo, todos los días.</div>
+    <div class="stack" data-s="1" data-d="3.5">
+      <span class="chip">Python</span><span class="chip">Postgres (Supabase)</span><span class="chip">React + TypeScript</span>
+      <span class="chip">Modelos de lenguaje + verificación</span><span class="chip">CRM · Jira · Drive · reuniones</span>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEMA -->
+  <section class="escena" id="e-problema">
+    <div class="marca"><b>Conoce el cliente</b> · caso de estudio</div>
+    <h2 class="titulo" data-s="0">Preparar una cuenta <span>tomaba horas</span></h2>
+    <div class="card pila" data-s="0" data-d="0.4">
+      <div class="h">Antes de una llamada importante</div>
+      <div class="fila"><i style="background:var(--violet)"></i>Meses de correos del CRM</div>
+      <div class="fila"><i style="background:var(--critico)"></i>Tickets de soporte en Jira</div>
+      <div class="fila"><i style="background:var(--ce)"></i>Reuniones grabadas</div>
+      <div class="fila"><i style="background:var(--obs)"></i>Contratos en carpetas compartidas</div>
+      <div class="fila"><i style="background:var(--di)"></i>Facturación en hojas de Finanzas</div>
+    </div>
+    <div class="nadie" data-s="1"><div class="h">Lo que nadie veía a tiempo</div></div>
+    <div class="card riesgo" style="top:330px" data-s="1" data-d="2.6"><b>↻</b>Un contrato que se renueva solo</div>
+    <div class="card riesgo" style="top:480px" data-s="1" data-d="4.6"><b>!</b>Una queja que se repite</div>
+    <div class="card riesgo" style="top:630px" data-s="1" data-d="6.4"><b>…</b>Un cliente que deja de escribir</div>
+  </section>
+
+  <!-- 3. ANCLAJE -->
+  <section class="escena" id="e-anclaje">
+    <div class="marca"><b>Conoce el cliente</b> · caso de estudio</div>
+    <h2 class="titulo" data-s="0">¿De qué cliente es <span>cada pieza</span>?</h2>
+    <div class="fuentes" data-s="0" data-d="0.6">
+      <span class="fte">CRM · correos</span><span class="fte">Jira · tickets</span><span class="fte">Reuniones grabadas</span><span class="fte">Drive · contratos</span>
+      <span class="proc">→ proceso diario en Python</span>
+    </div>
+    <div class="card pieza" data-s="1" data-d="0.2"><div class="h">Pieza nueva</div>
+      <div class="c">Ticket: «Revisar el cobro de las validaciones repetidas»</div>
+      <div class="q">¿De qué cliente es?</div></div>
+    <div class="card malo" data-s="2" data-d="0.2"><div class="h">Solo por el nombre <span class="x">✗</span></div>
+      <div class="c">Un cliente con nombre de palabra común (un verbo en otro idioma) se quedaba con <b>tickets internos de otros</b>.</div></div>
+    <div class="card bueno" data-s="2" data-d="3.6"><div class="h">Ancla <span class="ok">✓</span></div>
+      <div class="fila"><i style="background:var(--sano)"></i>Dominio del cliente</div>
+      <div class="fila"><i style="background:var(--sano)"></i>Identificador de la cuenta</div>
+      <div class="fila"><i style="background:var(--sano)"></i>Contactos conocidos</div></div>
+    <div class="card cifra" data-s="3"><div class="v">8,5% → 91%</div><div class="l">cuentas ancladas por identificador, derivado del CRM sin escribir el registro a mano</div></div>
+  </section>
+
+  <!-- 4. DEMO -->
+  <section class="escena" id="e-demo">
+    <div class="ejemplo" data-s="0">App real · cliente ficticio</div>
+    <div class="rotulo"><span class="r" data-s="0">Expedientes: el orden lo da el Health Score</span><span class="r" data-s="1">La noticia: qué cambió y por qué importa</span><span class="r" data-s="2">Consumo y MRR de 13 meses</span><span class="r" data-s="2" data-d="3.2">Hoja de éxito y hoja de ruta</span><span class="r" data-s="2" data-d="6.2">Línea de tiempo filtrable</span></div>
+    <div class="marco" data-s="0">
+      <div class="vista" data-s="0" data-cam='[[0,0,[0,0,1,1]],[0,1.2,[0.14,0.05,0.86,0.62]]]'><img src="real/01_lista.png"></div>
+      <div class="vista" data-s="1" data-cam='[[1,0,[0,0,1,1]],[1,0.9,[0.0,0.06,0.9,0.5]]]'><img src="real/02_cuenta_arriba.png"></div>
+      <div class="vista" data-s="2" data-cam='[[2,0,[0.09,0.07,0.68,0.65]],[2,1.5,[0.09,0.1,0.68,0.68]]]'><img src="real/03_crecimiento.png"></div>
+      <div class="vista" data-s="2" data-d="3.2" data-cam='[[2,3.2,[0.09,0.08,0.68,0.66]],[2,5.0,[0.09,0.6,0.68,0.95]]]'><img src="real/04_exito.png"></div>
+      <div class="vista" data-s="2" data-d="6.2" data-cam='[[2,6.2,[0.09,0.07,0.68,0.72]],[2,7.6,[0.09,0.2,0.68,0.72]]]'><img src="real/05_timeline.png"></div>
+    </div>
+  </section>
+
+  <!-- 5. CONTRATO -->
+  <section class="escena" id="e-contrato">
+    <div class="ejemplo" data-s="0">App real · contrato ficticio</div>
+    <div class="rotulo"><span class="r" data-s="0">13 campos fijos</span><span class="r" data-s="0" data-d="4.4">Si nadie actúa · preaviso · cuándo cierra la ventana</span><span class="r" data-s="1">Cada dato con su cita · lo pendiente se declara</span></div>
+    <div class="marco" data-s="0">
+      <div class="vista" data-s="0" data-cam='[[0,0,[0,0,1,1]],[0,1.2,[0.1,0.08,0.67,0.73]],[0,4.4,[0.1,0.36,0.67,0.52]],[1,0,[0.1,0.08,0.67,0.73]],[1,3.6,[0.1,0.64,0.67,0.86]]]'><img src="real/06_contrato.png"></div>
+    </div>
+  </section>
+
+  <!-- 6. VERIFICACION -->
+  <section class="escena" id="e-verificacion">
+    <div class="marca"><b>Conoce el cliente</b> · caso de estudio</div>
+    <h2 class="titulo" data-s="0">El modelo <span>redacta</span>, el código <span>verifica</span></h2>
+    <div class="card paso" style="left:90px" data-s="0" data-d="0.2"><div class="h">Evidencia nueva</div>
+      <div class="c">Correos, tickets, reuniones y facturas desde la última corrida</div></div>
+    <div class="flecha-ia" style="left:438px" data-s="0" data-d="1.4">→</div>
+    <div class="card paso" style="left:500px" data-s="0" data-d="1.7"><div class="h">Modelo de lenguaje</div>
+      <div class="c">Actualiza la noticia, el diagnóstico y la línea de tiempo</div></div>
+    <div class="flecha-ia" style="left:848px" data-s="1">→</div>
+    <div class="card paso" style="left:910px" data-s="1" data-d="0.3"><div class="h">Verificador en código</div>
+      <div class="c"><span class="ok">✓</span> «−71% desde mayo» está en el consumo</div>
+      <div class="c" style="margin-top:12px"><span class="x">✗</span> «−50%» no aparece en la evidencia: <b>se rechaza</b></div>
+      <div class="c muted" style="margin-top:12px;font-size:19px">Ejemplo ficticio</div></div>
+    <div class="flecha-ia" style="left:1258px" data-s="1" data-d="3.8">→</div>
+    <div class="card paso" style="left:1320px;width:500px" data-s="1" data-d="4.1"><div class="h">Expediente</div>
+      <div class="c"><span class="ok">✓</span> Solo entra lo que tiene fuente</div>
+      <div class="c" style="margin-top:12px"><span class="ok">✓</span> Lo que una persona verificó nunca se pisa</div></div>
+  </section>
+
+  <!-- 7. CIERRE -->
+  <section class="escena" id="e-cierre">
+    <div class="marca"><b>Conoce el cliente</b> · caso de estudio</div>
+    <h2 class="titulo" data-s="0">Resultado</h2>
+    <div class="card met" style="left:150px" data-s="0" data-d="0.2"><div class="v">≈ 400</div><div class="l">expedientes al día, actualizados cada mañana</div></div>
+    <div class="card met" style="left:710px" data-s="0" data-d="1.4"><div class="v">160 / 226</div><div class="l">contratos de cuentas clave confirmados con cita</div></div>
+    <div class="card met" style="left:1270px" data-s="0" data-d="3.0"><div class="v">≈ 20 min</div><div class="l">el proceso diario completo</div></div>
+    <div class="firma" data-s="1">Construido con Claude Code como copiloto<span>Juan Pablo Mesa · Customer Success</span></div>
+  </section>
+
+  <div id="sub"></div>
+</div>
+
+<script>
+  let L = null;
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const suave = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  // histograma estilizado (ilustrativo, sin cifras reales)
+  (function () {
+    const g = document.getElementById("histo"); if (!g) return; let h = "";
+    const a = [6, 14, 26, 38, 46, 40, 28, 16, 8, 4], b = [2, 4, 8, 14, 24, 36, 46, 44, 32, 18];
+    for (let i = 0; i < 10; i++) {
+      h += `<rect class="hb" data-i="${i}" x="${i * 58 + 6}" y="${100 - a[i] * 2}" width="24" height="${a[i] * 2}" rx="4" fill="#EF4444" opacity=".85"/>`;
+      h += `<rect class="hb" data-i="${i}" x="${i * 58 + 32}" y="${100 - b[i] * 2}" width="24" height="${b[i] * 2}" rx="4" fill="#22C55E" opacity=".85"/>`;
+    }
+    g.innerHTML = h;
+  })();
+  window.cargar = (lt) => { L = lt; };
+  window.render = (t) => {
+    const sub = document.getElementById("sub");
+    let subTxt = "", subOp = 0;
+    L.escenas.forEach((e, ei) => {
+      const el = document.getElementById("e-" + e.id);
+      const fin = e.fin, ini = e.ini;
+      const fIn = ei === 0 ? 1 : suave((t - ini) / 0.5), fOut = ei === L.escenas.length - 1 ? 1 : suave((fin - t) / 0.5);
+      const vis = t >= ini - 0.01 && t <= fin + 0.01;
+      el.style.opacity = vis ? Math.min(fIn, fOut) : 0;
+      el.style.display = vis ? "block" : "none";
+      if (!vis) return;
+      const p = (t - ini) / (fin - ini);
+      el.style.transform = el.querySelector(".marco") ? "" : `scale(${1 + 0.025 * p})`;
+      el.querySelectorAll("[data-s]").forEach((n) => {
+        const fr = e.frases[+n.dataset.s]; const at = fr.ini + (+n.dataset.d || 0);
+        const k = suave((t - at) / 0.55);
+        if (n.tagName === "path") { n.style.opacity = k; n.style.strokeDasharray = "14 10"; n.style.strokeDashoffset = -(t * 70) % 240; return; }
+        n.style.opacity = k;
+        if (!n.classList.contains("vista") && !n.classList.contains("marco") && !n.classList.contains("r")) n.style.transform = (n.style.transform || "").replace(/translateY\([^)]*\)/, "") + ` translateY(${(1 - k) * 18}px)`;
+      });
+      el.querySelectorAll(".tipeo").forEach((n) => { const fr = e.frases[+n.dataset.s]; const at = fr.ini + (+n.dataset.d || 0);
+        const u = clamp((t - at) / (+n.dataset.dur || 2)); const txt = n.dataset.txt; const k = Math.round(txt.length * u);
+        n.textContent = txt.slice(0, k) + (u > 0 && u < 1 ? "\u258D" : ""); });
+      e.frases.forEach((f) => { if (t >= f.ini - 0.05 && t <= f.fin + 0.35) { subTxt = f.texto; subOp = suave((t - f.ini + 0.05) / 0.2) * suave((f.fin + 0.35 - t) / 0.2); } });
+      el.querySelectorAll(".rotulo .r").forEach((r, i, all) => {
+        const fr = e.frases[+r.dataset.s]; const at = fr.ini + (+r.dataset.d || 0);
+        const sig = all[i + 1]; const fin = sig ? e.frases[+sig.dataset.s].ini + (+sig.dataset.d || 0) : e.fin;
+        r.style.opacity = suave((t - at) / 0.4) * suave((fin - t) / 0.3); r.style.transform = "";
+      });
+      el.querySelectorAll(".vista").forEach((v) => {
+        const keys = JSON.parse(v.dataset.cam).map(([s, d, r]) => ({ at: e.frases[s].ini + d, r }));
+        let r = keys[0].r;
+        for (let k = 1; k < keys.length; k++) {
+          if (t >= keys[k].at) { r = keys[k].r; continue; }
+          if (t > keys[k - 1].at) { const u = suave((t - keys[k - 1].at) / Math.min(1.3, keys[k].at - keys[k - 1].at)); r = keys[k - 1].r.map((x, j) => x + (keys[k].r[j] - x) * u); }
+          break;
+        }
+        const FW = 1700, FH = 956.25;
+        const sc = Math.min(2.3, Math.min(1 / (r[2] - r[0]), 1 / (r[3] - r[1])));
+        let tx = FW * (0.5 - ((r[0] + r[2]) / 2) * sc), ty = FH * (0.5 - ((r[1] + r[3]) / 2) * sc);
+        tx = Math.min(0, Math.max(FW - FW * sc, tx)); ty = Math.min(0, Math.max(FH - FH * sc, ty));
+        v.querySelector("img").style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+      });
+    });
+    sub.textContent = subTxt; sub.style.opacity = subOp;
+  };
+</script>
+</body>
+</html>

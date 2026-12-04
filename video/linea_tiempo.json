@@ -1,0 +1,156 @@
+{
+ "total": 118.82,
+ "escenas": [
+  {
+   "id": "titulo",
+   "ini": 0.0,
+   "fin": 10.64,
+   "frases": [
+    {
+     "texto": "Hola, soy Juan Pablo Mesa.",
+     "archivo": "voz/00_00.mp3",
+     "ini": 0.45,
+     "fin": 2.66
+    },
+    {
+     "texto": "Te presento Conoce el cliente: el expediente vivo de cada cuenta, que se escribe y se verifica solo, todos los días.",
+     "archivo": "voz/00_01.mp3",
+     "ini": 2.91,
+     "fin": 10.04
+    }
+   ]
+  },
+  {
+   "id": "problema",
+   "ini": 10.64,
+   "fin": 29.23,
+   "frases": [
+    {
+     "texto": "Antes de una llamada importante, preparar una cuenta era leer meses de correos, tickets y reuniones, y buscar el contrato en carpetas compartidas.",
+     "archivo": "voz/01_00.mp3",
+     "ini": 10.64,
+     "fin": 19.04
+    },
+    {
+     "texto": "Y lo más grave no era el tiempo, sino lo que nadie veía a tiempo: un contrato que se renueva solo, una queja que se repite, un cliente que deja de escribir.",
+     "archivo": "voz/01_01.mp3",
+     "ini": 19.29,
+     "fin": 28.63
+    }
+   ]
+  },
+  {
+   "id": "anclaje",
+   "ini": 29.23,
+   "fin": 56.72,
+   "frases": [
+    {
+     "texto": "Cada mañana, un proceso en Python barre el CRM, Jira, las reuniones grabadas y el Drive de contratos.",
+     "archivo": "voz/02_00.mp3",
+     "ini": 29.23,
+     "fin": 35.97
+    },
+    {
+     "texto": "Lo difícil no es traer los datos: es saber de qué cliente es cada pieza.",
+     "archivo": "voz/02_01.mp3",
+     "ini": 36.22,
+     "fin": 40.64
+    },
+    {
+     "texto": "Un cliente con nombre de palabra común se quedaba con tickets de otros, así que cada pieza se ancla por dominio, identificador y contactos, nunca solo por el nombre.",
+     "archivo": "voz/02_02.mp3",
+     "ini": 40.89,
+     "fin": 50.18
+    },
+    {
+     "texto": "Con eso, las cuentas ancladas por identificador pasaron del ocho y medio al noventa y uno por ciento.",
+     "archivo": "voz/02_03.mp3",
+     "ini": 50.43,
+     "fin": 56.12
+    }
+   ]
+  },
+  {
+   "id": "demo",
+   "ini": 56.72,
+   "fin": 73.3,
+   "frases": [
+    {
+     "texto": "Así se ve, con un cliente ficticio.",
+     "archivo": "voz/03_00.mp3",
+     "ini": 56.72,
+     "fin": 59.38
+    },
+    {
+     "texto": "Arriba, la noticia: qué cambió y por qué importa ahora.",
+     "archivo": "voz/03_01.mp3",
+     "ini": 59.63,
+     "fin": 63.28
+    },
+    {
+     "texto": "Debajo, el consumo y el MRR de trece meses, la hoja de éxito con el objetivo del cliente, y una línea de tiempo con cada hito, filtrable por tipo.",
+     "archivo": "voz/03_02.mp3",
+     "ini": 63.53,
+     "fin": 72.7
+    }
+   ]
+  },
+  {
+   "id": "contrato",
+   "ini": 73.3,
+   "fin": 93.04,
+   "frases": [
+    {
+     "texto": "El contrato tiene su propia caja, con trece campos fijos: quién firmó, cuánto dura, si el silencio lo renueva o lo termina, y cuándo cierra el plazo para avisar.",
+     "archivo": "voz/04_00.mp3",
+     "ini": 73.3,
+     "fin": 83.24
+    },
+    {
+     "texto": "Volví a leer más de doscientos contratos: cada dato lleva su cita del documento firmado, y lo que no se pudo leer dice no leído, nunca queda en blanco.",
+     "archivo": "voz/04_01.mp3",
+     "ini": 83.49,
+     "fin": 92.44
+    }
+   ]
+  },
+  {
+   "id": "verificacion",
+   "ini": 93.04,
+   "fin": 106.99,
+   "frases": [
+    {
+     "texto": "Un modelo de lenguaje actualiza el expediente con lo nuevo de cada día, pero no puede inventar:",
+     "archivo": "voz/05_00.mp3",
+     "ini": 93.04,
+     "fin": 98.39
+    },
+    {
+     "texto": "un verificador en código rechaza cualquier número o fecha que no exista en la evidencia, y lo que una persona ya verificó nunca se pisa.",
+     "archivo": "voz/05_01.mp3",
+     "ini": 98.64,
+     "fin": 106.39
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "ini": 106.99,
+   "fin": 118.82,
+   "frases": [
+    {
+     "texto": "Hoy hay cerca de cuatrocientos expedientes al día, y el proceso diario completo tarda unos veinte minutos.",
+     "archivo": "voz/06_00.mp3",
+     "ini": 106.99,
+     "fin": 113.13
+    },
+    {
+     "texto": "Lo construí con Claude Code como copiloto. Gracias.",
+     "archivo": "voz/06_01.mp3",
+     "ini": 113.38,
+     "fin": 117.12
+    }
+   ]
+  }
+ ]
+}

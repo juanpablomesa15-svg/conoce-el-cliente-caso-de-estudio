@@ -1,0 +1,59 @@
+{
+ "voz": "en-US-AndrewMultilingualNeural",
+ "rate": "+7%",
+ "salida": "conoce-el-cliente-por-dentro.mp4",
+ "escenas": [
+  {
+   "id": "titulo",
+   "frases": [
+    "Hola, soy Juan Pablo Mesa.",
+    "Te presento Conoce el cliente: el expediente vivo de cada cuenta, que se escribe y se verifica solo, todos los días."
+   ]
+  },
+  {
+   "id": "problema",
+   "frases": [
+    "Antes de una llamada importante, preparar una cuenta era leer meses de correos, tickets y reuniones, y buscar el contrato en carpetas compartidas.",
+    "Y lo más grave no era el tiempo, sino lo que nadie veía a tiempo: un contrato que se renueva solo, una queja que se repite, un cliente que deja de escribir."
+   ]
+  },
+  {
+   "id": "anclaje",
+   "frases": [
+    "Cada mañana, un proceso en Python barre el CRM, Jira, las reuniones grabadas y el Drive de contratos.",
+    "Lo difícil no es traer los datos: es saber de qué cliente es cada pieza.",
+    "Un cliente con nombre de palabra común se quedaba con tickets de otros, así que cada pieza se ancla por dominio, identificador y contactos, nunca solo por el nombre.",
+    "Con eso, las cuentas ancladas por identificador pasaron del ocho y medio al noventa y uno por ciento."
+   ]
+  },
+  {
+   "id": "demo",
+   "frases": [
+    "Así se ve, con un cliente ficticio.",
+    "Arriba, la noticia: qué cambió y por qué importa ahora.",
+    "Debajo, el consumo y el MRR de trece meses, la hoja de éxito con el objetivo del cliente, y una línea de tiempo con cada hito, filtrable por tipo."
+   ]
+  },
+  {
+   "id": "contrato",
+   "frases": [
+    "El contrato tiene su propia caja, con trece campos fijos: quién firmó, cuánto dura, si el silencio lo renueva o lo termina, y cuándo cierra el plazo para avisar.",
+    "Volví a leer más de doscientos contratos: cada dato lleva su cita del documento firmado, y lo que no se pudo leer dice no leído, nunca queda en blanco."
+   ]
+  },
+  {
+   "id": "verificacion",
+   "frases": [
+    "Un modelo de lenguaje actualiza el expediente con lo nuevo de cada día, pero no puede inventar:",
+    "un verificador en código rechaza cualquier número o fecha que no exista en la evidencia, y lo que una persona ya verificó nunca se pisa."
+   ]
+  },
+  {
+   "id": "cierre",
+   "frases": [
+    "Hoy hay cerca de cuatrocientos expedientes al día, y el proceso diario completo tarda unos veinte minutos.",
+    "Lo construí con Claude Code como copiloto. Gracias."
+   ]
+  }
+ ]
+}
